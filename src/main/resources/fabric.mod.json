@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "nature",
+	"version": "${version}",
+	"name": "Nature & Stuff",
+	"description": "Nature & Stuff: wildlife that lives around you and reacts to what you do. Birds, nests, squirrels, foxes, hedgehogs, ducks and ducklings, butterflies, bees, fireflies, fish, frogs, kingfishers, geese and more, with seasons and storms. The wildlife is purely visual and client-side: it never changes your blocks, items or gameplay.",
+	"authors": ["Teziiy"],
+	"license": "MIT",
+	"icon": "assets/nature/icon.png",
+	"environment": "client",
+	"mixins": ["nature.mixins.json"],
+	"entrypoints": {
+		"client": ["dev.nature.client.NatureClient"],
+		"modmenu": ["dev.nature.client.NatureModMenu"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

@@ -1,0 +1,64 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	runs {
+		client {
+			// Keep the dev game separate from the real .minecraft folder
+			runDir "run"
+		}
+	}
+}
+
+repositories {
+	maven { url = "https://maven.terraformersmc.com/releases" }
+}
+
+fabricApi {
+	// Automated in-game capture of the gallery screenshots (./gradlew runClientGameTest): builds a showcase
+	// area and puts out every critter and scene in turn. It lives in its own source set, so none of it
+	// (the old in-game tour included) ends up in the released mod.
+	configureTests {
+		createSourceSet = true
+		modId = "nature-gallery"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Optional: Mod Menu's config button. Not required at runtime.
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+	// Shader testing only (./gradlew runClientGameTest -PshaderMods=<folder with the Sodium and Iris jars>).
+	if (project.hasProperty("shaderMods")) {
+		localRuntime fileTree(project.property("shaderMods")) { include "sodium-fabric-*.jar", "iris-fabric-*.jar" }
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}

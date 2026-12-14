@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "nature-gallery",
+	"version": "1.0.0",
+	"name": "Nature & Stuff gallery capture",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.nature.gallery.GalleryCapture"]
+	},
+	"depends": {
+		"nature": "*"
+	}
+}
