@@ -79,9 +79,14 @@ public final class GalleryCapture implements FabricClientGameTest {
 			});
 			context.waitTicks(100);
 
-			if (shaders) {
-				enableShaderPack(context);
+			boolean showcase = "showcase".equals(System.getenv("NATURE_GALLERY_ONLY"));
+			if (shaders || showcase) {
+				shaders(context, true);
 				context.waitTicks(100);
+			}
+			if (showcase) {
+				new ShowcaseCapture(context, server, out).run();
+				return;
 			}
 
 			context.runOnClient(Tour::start);
@@ -147,7 +152,7 @@ public final class GalleryCapture implements FabricClientGameTest {
 	}
 
 	/** Copies the pack in NATURE_SHADER_PACK into Iris's folder and turns it on (Iris found by reflection). */
-	private static void enableShaderPack(ClientGameTestContext context) {
+	static void shaders(ClientGameTestContext context, boolean on) {
 		String packPath = System.getenv("NATURE_SHADER_PACK");
 		if (packPath == null) {
 			log("No NATURE_SHADER_PACK given: shooting without a pack");
@@ -159,10 +164,12 @@ public final class GalleryCapture implements FabricClientGameTest {
 				Class<?> iris = Class.forName("net.irisshaders.iris.Iris");
 				Path packs = (Path) iris.getMethod("getShaderpacksDirectory").invoke(null);
 				Files.createDirectories(packs);
-				Files.copy(pack, packs.resolve(pack.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+				if (!Files.exists(packs.resolve(pack.getFileName()))) {
+					Files.copy(pack, packs.resolve(pack.getFileName()), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+				}
 				Object config = iris.getMethod("getIrisConfig").invoke(null);
 				config.getClass().getMethod("setShaderPackName", String.class).invoke(config, pack.getFileName().toString());
-				config.getClass().getMethod("setShadersEnabled", boolean.class).invoke(config, true);
+				config.getClass().getMethod("setShadersEnabled", boolean.class).invoke(config, on);
 				config.getClass().getMethod("save").invoke(config);
 				iris.getMethod("reload").invoke(null);
 			} catch (Exception e) {

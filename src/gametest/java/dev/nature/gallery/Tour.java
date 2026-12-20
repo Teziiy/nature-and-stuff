@@ -69,15 +69,15 @@ public final class Tour {
 	private static final Species[] ORDER = Species.values();
 
 	// Station centres, relative to the origin.
-	private static final int TREE_X = -14, TREE_Z = 8;
-	private static final int POND_X = 0, POND_Z = 8;
-	private static final int MEADOW_X = 14, MEADOW_Z = 8;
-	private static final int PATCH_X = -14, PATCH_Z = -10;
-	private static final int CAVE_X = 0, CAVE_Z = -10;
-	private static final int FARM_X = 14, FARM_Z = -10;
-	private static final int FIRE_X = 20, FIRE_Z = 2;
-	private static final int DOOR_X = -7, DOOR_Z = -10;
-	private static final int BELL_X = -11, BELL_Z = 3;
+	static final int TREE_X = -14, TREE_Z = 8;
+	static final int POND_X = 0, POND_Z = 8;
+	static final int MEADOW_X = 14, MEADOW_Z = 8;
+	static final int PATCH_X = -14, PATCH_Z = -10;
+	static final int CAVE_X = 0, CAVE_Z = -10;
+	static final int FARM_X = 14, FARM_Z = -10;
+	static final int FIRE_X = 20, FIRE_Z = 2;
+	static final int DOOR_X = -7, DOOR_Z = -10;
+	static final int BELL_X = -11, BELL_Z = 3;
 
 	/** Stops after the critters: things wildlife does in answer to you, the seasons and storms. */
 	enum Scene {
@@ -125,8 +125,8 @@ public final class Tour {
 	}
 
 	private static boolean active;
-	private static BlockPos origin;
-	private static int y0;
+	static BlockPos origin;
+	static int y0;
 	private static int index;
 	private static final Deque<String> COMMANDS = new ArrayDeque<>();
 	/** Ticks until the current critter is put out (after the teleport and time change have landed). */
@@ -167,6 +167,16 @@ public final class Tour {
 		show(0, 60);
 	}
 
+	/** Picks the tour up again after stop(), on the same set (the showcase capture uses this). */
+	/** Ignore block changes for a while (set dressing must not scare anything). */
+	public static void quietFor(int ticks) {
+		quietTicks = Math.max(quietTicks, ticks);
+	}
+
+	public static void resume() {
+		active = true;
+	}
+
 	public static void stop(Minecraft mc) {
 		active = false;
 		COMMANDS.clear();
@@ -195,6 +205,7 @@ public final class Tour {
 	/** The showcase area: flat ground with six little habitats. */
 	private static void build() {
 		fill(-22, 1, -22, 22, 12, 22, "air");
+		fill(-22, 13, -22, 22, 24, 22, "air");
 		fill(-22, -3, -22, 22, -1, 22, "dirt");
 		fill(-22, 0, -22, 22, 0, 22, "grass_block");
 
@@ -253,6 +264,79 @@ public final class Tour {
 		set(DOOR_X, 1, DOOR_Z, "oak_door[half=lower,facing=north,open=false]");
 		set(DOOR_X, 2, DOOR_Z, "oak_door[half=upper,facing=north,open=false]");
 		set(BELL_X, 1, BELL_Z, "bell[attachment=floor,facing=north]");
+		if (dressed) {
+			dress();
+		}
+	}
+
+
+	/** Set on by the showcase capture: makes the area look like a woodland glade rather than a test site. */
+	static boolean dressed;
+
+	/** Softens the build: a rounder pond with reeds and weed, real trees behind, grass and flowers between the stations. */
+	private static void dress() {
+		RandomSource r = RandomSource.create(42);
+		// Round the pond's corners and give it a shore.
+		for (int sx = -1; sx <= 1; sx += 2) {
+			for (int sz = -1; sz <= 1; sz += 2) {
+				set(POND_X + 3 * sx, 0, POND_Z + 3 * sz, "grass_block");
+				set(POND_X + 3 * sx, -1, POND_Z + 3 * sz, "dirt");
+			}
+		}
+		set(POND_X - 4, 0, POND_Z - 2, "gravel");
+		set(POND_X - 4, 0, POND_Z + 2, "gravel");
+		set(POND_X + 4, 0, POND_Z - 1, "mud");
+		set(POND_X + 4, 0, POND_Z + 1, "mud");
+		set(POND_X - 2, -1, POND_Z - 1, "seagrass");
+		set(POND_X, -1, POND_Z + 1, "seagrass");
+		set(POND_X + 1, -1, POND_Z - 1, "seagrass");
+		fill(POND_X + 4, 1, POND_Z - 3, POND_X + 4, 2, POND_Z - 3, "sugar_cane");
+		fill(POND_X - 3, 1, POND_Z + 4, POND_X - 3, 3, POND_Z + 4, "sugar_cane");
+		// Trees all round the edge of the glade, so every shot has woodland behind it.
+		int[][] trees = {{-20, 19}, {-9, 20}, {-2, 19}, {7, 20}, {19, 19}, {-21, 0}, {21, -8}, {-20, -20}, {-6, -21}, {7, -20}, {20, -19}, {-21, 12}, {21, 12}};
+		for (int i = 0; i < trees.length; i++) {
+			cmd("place feature minecraft:" + (i % 3 == 1 ? "fancy_oak" : "birch") + " " + at(trees[i][0], 1, trees[i][1]));
+		}
+		// Grass, ferns and the odd flower between the stations.
+		String[] tufts = {"short_grass", "short_grass", "short_grass", "fern", "short_grass", "dandelion", "poppy", "short_grass"};
+		for (int i = 0; i < 420; i++) {
+			int dx = r.nextInt(45) - 22;
+			int dz = r.nextInt(45) - 22;
+			if (busy(dx, dz)) {
+				continue;
+			}
+			set(dx, 1, dz, tufts[r.nextInt(tufts.length)] + " keep");
+		}
+		// A fuller meadow: tall grass and lilacs round its edge.
+		for (int i = 0; i < 8; i++) {
+			int dx = MEADOW_X + (i % 2 == 0 ? -4 : 4) + (i / 4);
+			int dz = MEADOW_Z - 3 + (i % 4) * 2;
+			String plant = i % 3 == 0 ? "lilac" : i % 3 == 1 ? "rose_bush" : "tall_grass";
+			set(dx, 1, dz, plant + "[half=lower]");
+			set(dx, 2, dz, plant + "[half=upper]");
+		}
+		// The cave mound: moss and grass over the stone.
+		fill(CAVE_X - 3, 6, CAVE_Z - 3, CAVE_X + 3, 6, CAVE_Z + 3, "grass_block");
+		fill(CAVE_X - 3, 1, CAVE_Z - 3, CAVE_X + 3, 5, CAVE_Z + 3, "mossy_cobblestone replace stone");
+		fill(CAVE_X - 2, 5, CAVE_Z - 2, CAVE_X + 2, 5, CAVE_Z + 2, "stone");
+		fill(CAVE_X - 3, 1, CAVE_Z - 3, CAVE_X + 3, 4, CAVE_Z - 3, "cobblestone replace mossy_cobblestone");
+		fill(CAVE_X - 1, 2, CAVE_Z - 3, CAVE_X + 1, 3, CAVE_Z - 3, "air");
+		// The bell up on a post, at eye level, and a path of fallen leaves along the glade to run down.
+		set(BELL_X, 1, BELL_Z, "oak_fence");
+		set(BELL_X, 2, BELL_Z, "bell[attachment=floor,facing=north]");
+		fill(-19, 1, -3, 19, 1, -1, "leaf_litter[segment_amount=4,facing=north]");
+	}
+
+	/** Near a station, where the set has to stay as built. */
+	private static boolean busy(int dx, int dz) {
+		int[][] spots = {{TREE_X, TREE_Z, 5}, {POND_X, POND_Z, 5}, {MEADOW_X, MEADOW_Z, 5}, {PATCH_X, PATCH_Z, 5}, {CAVE_X, CAVE_Z, 4},
+			{FARM_X, FARM_Z, 6}, {FIRE_X, FIRE_Z, 2}, {DOOR_X, DOOR_Z, 2}, {BELL_X, BELL_Z, 2}};
+		for (int[] s : spots) {
+			if (Math.abs(dx - s[0]) <= s[2] && Math.abs(dz - s[1]) <= s[2]) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Go to critter i: teleport to its viewpoint, set day or night, then put it out after a moment. */
@@ -278,6 +362,16 @@ public final class Tour {
 			last = Math.max(last, (Integer) e[0]);
 		}
 		return Math.max(0, last - sceneTicks);
+	}
+
+	/** Stop index of a critter or scene by its key. */
+	public static int indexOf(String key) {
+		for (int i = 0; i < STOPS; i++) {
+			if (key(i).equals(key)) {
+				return i;
+			}
+		}
+		throw new IllegalArgumentException(key);
 	}
 
 	public static void show(int i, int delay) {
@@ -502,11 +596,11 @@ public final class Tour {
 		return s == Species.MOTH || s == Species.FIREFLY || s == Species.GLOWWORM || s == Species.OWL || s == Species.BAT || s == Species.HEDGEHOG || s == Species.WISP;
 	}
 
-	private static double wx(double dx) {
+	static double wx(double dx) {
 		return origin.getX() + dx + 0.5;
 	}
 
-	private static double wz(double dz) {
+	static double wz(double dz) {
 		return origin.getZ() + dz + 0.5;
 	}
 
