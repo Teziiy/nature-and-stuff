@@ -108,7 +108,7 @@ Ant trails, worms after rain, moles popping up, lizards on the sand, snails leav
 <p align="center">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_dragonflies.webp?v=1" alt="Dragonflies over a pond" width="32%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_bats.webp?v=1" alt="Bats on a cave ceiling" width="32%">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_hares.webp?v=2" alt="Snow hares" width="32%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_hares.webp?v=3" alt="Snow hares" width="32%">
 </p>
 
 <p align="center">Also out there: wild bees on the flowers, crickets, beetles, spiders, crows on the fields, and tracks in the snow.</p>
