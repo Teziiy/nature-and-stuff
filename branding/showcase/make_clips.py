@@ -61,7 +61,7 @@ clip("moles", size=SMALL, cx=0.4, cy=0.6, zoom=1.5, last=36, every=1, name="Mole
 clip("lizards", size=SMALL, cx=0.72, cy=0.78, zoom=1.35, name="Lizards", grade_args=BRIGHT)
 # crow walks out of shot: not used
 # clip("crows", size=SMALL, cx=0.32, cy=0.78, zoom=1.25, last=50, name="Crows")
-clip("hares", cy=0.55, zoom=1.3, last=70, name="Snow hares", grade_args=BRIGHT, gallery=True)
+clip("hares", size=SMALL, cy=0.55, zoom=1.3, last=70, name="Snow hares", grade_args=BRIGHT, gallery=True)
 clip("crabs", cy=0.6, zoom=1.4, name="Crabs", grade_args=BRIGHT, gallery=True)
 clip("gulls", cy=0.3, zoom=1.2, name="Gulls")
 clip("swallows", cy=0.45, zoom=1.2, name="Swallows")
