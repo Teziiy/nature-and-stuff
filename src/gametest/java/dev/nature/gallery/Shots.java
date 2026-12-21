@@ -257,26 +257,68 @@ final class Shots {
 	}
 
 	/** A fox stalking a field mouse on open grass at dusk: it creeps, freezes, then leaps and pounces. */
+	/**
+	 * The hunt: creep, freeze, pounce. The mouse wanders where it likes, so the camera pans to keep both in
+	 * view, and it films takes until one has the lot (each take keeps its own folder).
+	 */
 	private static void fox() {
 		stage("hedgehog");
-		c.ctx.runOnClient(mc -> Critters.removeAll());
-		c.ctx.waitTicks(3);
-		double[] e0 = P(5.2, 1.55, 6.2), e1 = P(6.4, 1.55, 6.4), t0 = P(6, 1.1, 12), t1 = P(7, 1.1, 12);
-		clearGrass(P(2, 1, 5), P(11, 1, 17));
+		clearGrass(P(2, 1, 5), P(12, 1, 18));
 		c.cmd("gamemode spectator @a");
-		c.cmd("time set 12400");
+		c.cmd("time set 12100");
 		c.fov(45);
-		c.ctx.runOnClient(mc -> {
-			var mouse = new dev.nature.client.critter.Mouse(mc.level, Tour.wx(8), Tour.y0 + 1, Tour.wz(12.5), Tour.wx(8), Tour.wz(12.5)).ambient();
-			Critters.addReaction(mouse);
-			Critters.addReaction(new dev.nature.client.critter.Fox(mc.level, Tour.wx(3.5), Tour.y0 + 1, Tour.wz(14.5), false).hunting(mouse));
-		});
-		eye(e0, t0);
-		c.ctx.waitTicks(5);
-		c.clip("fox", 200, 1, i -> {
-			double t = smooth(i / 199.0);
-			eye(lerp(e0, e1, t), lerp(t0, t1, t));
-		});
+		for (int take = 1; take <= 6; take++) {
+			c.ctx.runOnClient(mc -> Critters.removeAll());
+			c.ctx.waitTicks(3);
+			double[] e = P(6.4, 2.0, 8.2);
+			eye(e, P(6.2, 1.3, 13));
+			c.ctx.waitTicks(10);
+			c.ctx.runOnClient(mc -> {
+				var mouse = new dev.nature.client.critter.Mouse(mc.level, Tour.wx(8), Tour.y0 + 1, Tour.wz(12.8), Tour.wx(8), Tour.wz(12.8)).ambient();
+				Critters.addReaction(mouse);
+				Critters.addReaction(new dev.nature.client.critter.Fox(mc.level, Tour.wx(4.3), Tour.y0 + 1, Tour.wz(13.4), false).hunting(mouse));
+			});
+			Path d = dir("fox_" + take, 1);
+			double[] look = null;
+			double[] last = null;
+			int n = 0, still = 0, longest = 0, pounce = -1;
+			boolean caught = false;
+			while (n < 230 && (pounce < 0 || n < pounce + 50)) {
+				// {fox x,y,z, look-at x,y,z, mouse alive}
+				double[] now = c.ctx.computeOnClient(mc -> {
+					var foxes = Critters.of(Species.FOX);
+					if (foxes.isEmpty()) {
+						return null;
+					}
+					Critter f = foxes.get(0);
+					var mice = Critters.of(Species.MOUSE);
+					Critter m = mice.isEmpty() ? f : mice.get(0);
+					return new double[] {f.x(), f.y(), f.z(), (f.x() + m.x()) / 2, Tour.y0 + 1.35, (f.z() + m.z()) / 2, mice.isEmpty() ? 0 : 1};
+				});
+				if (now == null) {
+					break;
+				}
+				if (last != null && pounce < 0) {
+					still = Math.hypot(now[0] - last[0], now[2] - last[2]) < 0.002 ? still + 1 : 0;
+					longest = Math.max(longest, still);
+				}
+				if (pounce < 0 && now[1] > Tour.y0 + 1.25) {
+					pounce = n;
+				}
+				caught |= pounce >= 0 && now[6] == 0;
+				last = now;
+				double ease = pounce >= 0 ? 0.05 : 0.08;
+				look = look == null ? new double[] {now[3], now[4], now[5]}
+					: lerp(look, new double[] {now[3], now[4], now[5]}, ease);
+				eye(e, look);
+				n = frame(d, n, 1);
+			}
+			ShowcaseCapture.log("fox take " + take + ": " + n + " frames, longest freeze " + longest + ", pounce at " + pounce + ", caught " + caught);
+			if (longest >= 12 && pounce > 25 && caught) {
+				break;
+			}
+		}
+		ShowcaseCapture.log("clip fox");
 	}
 
 	private static double smooth(double t) {

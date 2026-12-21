@@ -33,7 +33,7 @@ def clip(key, folder=None, size=PAIR, **opts):
 clip("meadow", size=HERO, cy=0.45, zoom=1.15, name="Butterflies", gallery=True)
 clip("songbirds", cy=0.42, zoom=1.15, first=30, name="Songbirds", gallery=True)
 clip("squirrels", cy=0.62, zoom=1.35, name="Squirrels", gallery=True)
-clip("fox", cx=0.6, cy=0.5, zoom=2.6, last=88, name="Fox at dusk", grade_args=dict(NIGHT, gamma=1.35))
+clip("fox", cx=0.43, cy=0.4, zoom=1.25, first=4, last=57, every=1, name="Fox at dusk", grade_args=dict(NIGHT, gamma=1.3))
 clip("owl", cx=0.47, cy=0.55, zoom=1.9, last=56, name="Owl at dusk")
 clip("starlings", size=HERO, cy=0.45, zoom=1.1, first=8, last=90, name="Starling flock", gallery=True)
 clip("mice", cy=0.62, zoom=1.4, every=1, last=26, name="Field mice", gallery=True)

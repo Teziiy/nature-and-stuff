@@ -33,7 +33,7 @@ Songbirds change with the biome: robins and tits in the woods, parrots in the ju
 <p align="center">At dusk a fox creeps up on a field mouse, freezes, then pounces. Owls wake up in the treetops.</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_fox.webp?v=2" alt="A fox hunting at dusk" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_fox.webp?v=3" alt="A fox hunting at dusk" width="49%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_owl.webp?v=2" alt="An owl on a treetop at dusk" width="49%">
 </p>
 
