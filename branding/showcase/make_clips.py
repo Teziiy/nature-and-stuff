@@ -31,18 +31,18 @@ def clip(key, folder=None, size=PAIR, **opts):
 
 # --- meet the locals
 clip("meadow", size=HERO, cy=0.45, zoom=1.15, name="Butterflies", gallery=True)
-clip("songbirds", cy=0.42, zoom=1.15, name="Songbirds", gallery=True)
+clip("songbirds", cy=0.42, zoom=1.15, first=30, name="Songbirds", gallery=True)
 clip("squirrels", cy=0.62, zoom=1.35, name="Squirrels", gallery=True)
-clip("fox", cx=0.6, cy=0.5, zoom=2.6, last=110, name="Fox at dusk", grade_args=dict(NIGHT, gamma=1.35))
-clip("owl", cx=0.47, cy=0.55, zoom=1.9, name="Owl at dusk")
-clip("starlings", size=HERO, cy=0.45, zoom=1.1, last=100, name="Starling flock", gallery=True)
-clip("mice", cy=0.62, zoom=1.4, last=44, every=1, name="Field mice", gallery=True)
+clip("fox", cx=0.6, cy=0.5, zoom=2.6, last=88, name="Fox at dusk", grade_args=dict(NIGHT, gamma=1.35))
+clip("owl", cx=0.47, cy=0.55, zoom=1.9, last=56, name="Owl at dusk")
+clip("starlings", size=HERO, cy=0.45, zoom=1.1, first=8, last=90, name="Starling flock", gallery=True)
+clip("mice", cy=0.62, zoom=1.4, every=1, last=26, name="Field mice", gallery=True)
 clip("nest", cy=0.5, zoom=1.2, name="Nest", gallery=True)
 clip("woodpecker", cy=0.45, zoom=1.5, name="Woodpecker")
 clip("hedgehogs", cx=0.4, cy=0.55, zoom=1.3, first=10, last=76, name="Hedgehogs", grade_args=NIGHT, gallery=True)
 # --- by the water
 clip("ducks", size=HERO, cy=0.55, zoom=1.2, name="Ducks", gallery=True)
-clip("kingfisher", size=HERO, cx=0.55, cy=0.33, zoom=1.25, first=40, last=140, name="Kingfisher dive", gallery=True)
+clip("kingfisher", size=HERO, cx=0.5, cy=0.58, zoom=1.0, first=36, last=84, every=1, name="Kingfisher dive", gallery=True)
 clip("heron", cx=0.45, cy=0.5, zoom=1.4, name="Heron")
 clip("fish", cy=0.5, zoom=1.3, name="Fish")
 clip("frogs", cx=0.47, cy=0.48, zoom=1.6, name="Frogs")
@@ -50,14 +50,14 @@ clip("frogs", cx=0.47, cy=0.48, zoom=1.6, name="Frogs")
 clip("fireflies", size=HERO, cy=0.45, zoom=1.1, name="Fireflies", grade_args=NIGHT, gallery=True)
 clip("glowworms", cy=0.35, zoom=1.05, name="Glow worms", grade_args=dict(NIGHT, gamma=1.1), gallery=True)
 # --- the small stuff
-clip("dragonflies", size=SMALL, cx=0.35, cy=0.42, zoom=1.15, last=40, every=1, name="Dragonflies")
+clip("dragonflies", size=SMALL, cx=0.35, cy=0.42, zoom=1.15, every=1, last=28, name="Dragonflies")
 clip("ladybirds", size=SMALL, cy=0.55, zoom=1.6, name="Ladybirds")
 clip("snails", size=SMALL, cy=0.7, zoom=1.4, name="Snails")
 # bees fly out of shot within a second: not used
 # clip("bees", size=SMALL, cx=0.45, cy=0.72, zoom=1.6, name="Bees")
 clip("ants", size=SMALL, cy=0.55, zoom=1.5, name="Ants")
-clip("worms", size=SMALL, cx=0.4, cy=0.55, zoom=1.7, name="Worms")
-clip("moles", size=SMALL, cx=0.4, cy=0.6, zoom=1.5, last=36, every=1, name="Moles")
+clip("worms", size=SMALL, cx=0.4, cy=0.55, zoom=1.7, last=56, name="Worms")
+clip("moles", size=SMALL, cy=0.6, every=1, cx=0.4, zoom=1.5, last=20, name="Moles")
 clip("lizards", size=SMALL, cx=0.72, cy=0.78, zoom=1.35, name="Lizards", grade_args=BRIGHT)
 # crow walks out of shot: not used
 # clip("crows", size=SMALL, cx=0.32, cy=0.78, zoom=1.25, last=50, name="Crows")
@@ -69,17 +69,17 @@ clip("moths", cy=0.35, zoom=1.3, name="Moths", grade_args=NIGHT, gallery=True)
 # marsh lights read as a single dot at this distance: not used
 clip("bats", size=SMALL, cx=0.47, cy=0.3, zoom=2.3, name="Bats", grade_args=dict(NIGHT, gamma=1.5))
 # --- they notice you
-clip("sprint", cy=0.45, zoom=1.1, last=44, every=1, name="Sprint, and they scatter", gallery=True)
+clip("sprint", cy=0.45, zoom=1.1, every=1, first=8, last=38, name="Sprint, and they scatter", gallery=True)
 clip("sneak", cy=0.45, zoom=1.1, last=50, name="Sneak, and they stay", gallery=True)
 clip("headvisit", size=HERO, cy=0.35, zoom=1.15, name="Stand still long enough", gallery=True)
 clip("feeding", cx=0.5, cy=0.6, zoom=1.5, name="Bread brings the birds down", gallery=True)
-clip("chop", cx=0.55, cy=0.3, zoom=1.25, name="Chop a tree", gallery=True)
+clip("chop", cx=0.5, cy=0.0, zoom=1.55, first=3, last=40, every=1, name="Chop a tree", gallery=True)
 clip("bell", cx=0.47, cy=0.3, zoom=1.5, name="Ring a bell", gallery=True)
-clip("fishing", cy=0.45, zoom=1.15, name="The heron waits for your catch", gallery=True)
+clip("fishing", cx=0.5, cy=0.5, zoom=2.2, first=12, last=64, every=1, name="The heron waits for your catch", gallery=True)
 clip("campfire", cx=0.4, cy=0.4, zoom=1.4, name="Moths at the campfire", grade_args=NIGHT, gallery=True)
 # --- weather and seasons
 clip("storm", size=HERO, cy=0.5, zoom=1.15, first=8, last=80, every=1, ms=100, name="Into hiding before the storm", gallery=True)
-clip("geese", cy=0.3, first=15, last=95, name="Geese, autumn and spring", gallery=True)
+clip("geese", cy=0.3, first=36, last=70, name="Geese, autumn and spring", gallery=True)
 
 
 def wipe(folder, out, width=HERO, aspect=2.2, cy=0.5, frames=44, ms=60):

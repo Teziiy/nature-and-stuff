@@ -22,25 +22,25 @@ The server doesn't need the mod, so it works anywhere, vanilla servers included.
 Songbirds change with the biome: robins and tits in the woods, parrots in the jungle, cardinals and finches.</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_songbirds.webp?v=1" alt="Songbirds lined up on a fence" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_songbirds.webp?v=2" alt="Songbirds lined up on a fence" width="49%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_squirrels.webp?v=1" alt="Squirrels and chipmunks under an oak" width="49%">
 </p>
 
 <p align="center">A starling flock feeds on the grass and lifts as one when you walk up, swirling off over the trees.</p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_starlings.webp?v=1" alt="A starling flock lifting off as the camera walks up" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_starlings.webp?v=2" alt="A starling flock lifting off as the camera walks up" width="100%"></p>
 
 <p align="center">At dusk a fox creeps up on a field mouse, freezes, then pounces. Owls wake up in the treetops.</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_fox.webp?v=1" alt="A fox hunting at dusk" width="49%">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_owl.webp?v=1" alt="An owl on a treetop at dusk" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_fox.webp?v=2" alt="A fox hunting at dusk" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_owl.webp?v=2" alt="An owl on a treetop at dusk" width="49%">
 </p>
 
 <p align="center">Field mice sometimes carry off a wedge of cheese. Nests have chicks in spring, woodpeckers work the trunks, and hedgehogs snuffle about at night.</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_mice.webp?v=1" alt="A field mouse carrying cheese" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_mice.webp?v=2" alt="A field mouse carrying cheese" width="49%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_nest.webp?v=1" alt="A nest of chicks in the leaves" width="49%">
 </p>
 <p align="center">
@@ -56,7 +56,7 @@ Songbirds change with the biome: robins and tits in the woods, parrots in the ju
 
 <p align="center">A kingfisher watches from its post, dives, and comes back up with a fish.</p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_kingfisher.webp?v=1" alt="A kingfisher diving from its post" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_kingfisher.webp?v=2" alt="A kingfisher diving from its post" width="100%"></p>
 
 <p align="center">Herons stalk the shallows, frogs sit on lily pads, and fish dart about under the surface.</p>
 
@@ -97,8 +97,8 @@ Ant trails, worms after rain, moles popping up, lizards on the sand, snails leav
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_ants.webp?v=1" alt="An ant trail" width="32%">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_worms.webp?v=1" alt="Worms on the grass" width="32%">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_moles.webp?v=1" alt="A mole popping up" width="32%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_worms.webp?v=2" alt="Worms on the grass" width="32%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_moles.webp?v=2" alt="A mole popping up" width="32%">
 </p>
 <p align="center">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_lizards.webp?v=1" alt="A lizard on the sand" width="32%">
@@ -106,7 +106,7 @@ Ant trails, worms after rain, moles popping up, lizards on the sand, snails leav
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_ladybirds.webp?v=1" alt="Ladybirds on a bush" width="32%">
 </p>
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_dragonflies.webp?v=1" alt="Dragonflies over a pond" width="32%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_dragonflies.webp?v=2" alt="Dragonflies over a pond" width="32%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_bats.webp?v=1" alt="Bats on a cave ceiling" width="32%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_hares.webp?v=4" alt="Snow hares" width="32%">
 </p>
@@ -119,7 +119,7 @@ Ant trails, worms after rain, moles popping up, lizards on the sand, snails leav
 Stand or sneak for a while and wildlife calms down and lets you get closer.</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_sprint.webp?v=1" alt="Sprinting through a meadow: butterflies scatter" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_sprint.webp?v=2" alt="Sprinting through a meadow: butterflies scatter" width="49%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_sneak.webp?v=1" alt="Sneaking up on songbirds: they stay put" width="49%">
 </p>
 
@@ -130,7 +130,7 @@ Stand or sneak for a while and wildlife calms down and lets you get closer.</p>
 <p align="center"><b>Chop a tree</b> and birds burst out of the leaves. <b>Ring a bell</b> and they take off.</p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_chop.webp?v=1" alt="Chopping a tree" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_chop.webp?v=2" alt="Chopping a tree" width="49%">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_bell.webp?v=1" alt="Ringing a bell sends birds up" width="49%">
 </p>
 
@@ -154,7 +154,7 @@ Stand or sneak for a while and wildlife calms down and lets you get closer.</p>
 <p align="center">Seasons turn every few in-game days: nests and tadpoles in spring, insects in summer,<br>
 geese overhead and squirrels burying acorns in autumn, fluffed-up birds in winter.</p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_geese.webp?v=1" alt="Geese flying over in a V" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_geese.webp?v=2" alt="Geese flying over in a V" width="100%"></p>
 
 <p align="center">A thunderstorm sends everything into hiding. When it passes, they all come back out together.</p>
 
@@ -190,4 +190,4 @@ how bright the glow is, how long a season lasts, and more.</p>
 <p align="center">Minecraft 26.4 · Fabric Loader · Fabric API<br>
 Optional: Mod Menu, for the settings button · Sodium and Iris, for shaders</p>
 
-<p align="center"><sub>About the footage: all clips are real gameplay with the mod at its default settings. The critter close-ups were filmed on a small set built for the camera, with critters put out much as <code>/nature spawn</code> does. The reaction clips are unscripted: the critters do what the mod tells them. Badges show the real speed of each clip.</sub></p>
+<p align="center"><sub>About the footage: every clip is real in-game footage with the mod at its default settings, filmed on a small set built for the camera. Most critters were placed there for the shot, much as <code>/nature spawn</code> does, including the ones in some of the reaction clips. What they do next is the mod's own behaviour. Badges show the real speed of each clip.</sub></p>

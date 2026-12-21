@@ -392,23 +392,51 @@ final class Shots {
 
 	/** Hacking at a tree trunk by hand: whatever lives in the tree takes fright. */
 	private static void chop() {
-		stage("bell"); // birds about the tree
+		String log = (int) Math.floor(Tour.wx(-14)) + " %d " + (int) Math.floor(Tour.wz(8)) + " oak_log";
+		stage("bell");
 		live("survival");
-		c.fov(75);
+		c.cmd("time set 3000");
+		c.cmd("item replace entity @a weapon.mainhand with minecraft:iron_axe");
+		c.cmd("attribute @p minecraft:camera_distance base set 10");
+		c.fov(70);
 		camera(CameraType.THIRD_PERSON_BACK);
-		eye(P(-14, 1 + 1.62, 5.4), P(-14, 2.0, 8));
-		c.ctx.waitTicks(40);
-		Path d = dir("chop", 1);
-		int n = 0;
-		for (int i = 0; i < 15; i++) n = frame(d, n, 1);
-		c.ctx.getInput().holdKey(o -> o.keyAttack);
-		for (int i = 0; i < 100; i++) n = frame(d, n, 1);
-		c.ctx.getInput().releaseKey(o -> o.keyAttack);
-		for (int i = 0; i < 25; i++) n = frame(d, n, 1);
+		// No passing birds: whatever flies here was sent up by the chopping itself.
+		c.ctx.runOnClient(mc -> NatureClient.ambientPaused = true);
+		for (int attempt = 0; attempt < 12; attempt++) {
+			for (int k = 2; k <= 3; k++) {
+				c.cmd("setblock " + String.format(Locale.ROOT, log, Tour.y0 + k));
+			}
+			// Clear the last take's critters, so any bird in shot is one the chopping sent up.
+			c.ctx.runOnClient(mc -> Critters.removeAll());
+			eye(P(-14, 1 + 1.62, 5.4), P(-14, 2.7, 8));
+			c.ctx.waitTicks(20);
+			Path d = dir("chop", 1);
+			int n = 0;
+			for (int i = 0; i < 12; i++) n = frame(d, n, 1);
+			int before = count(Species.SONGBIRD);
+			int most = before;
+			c.ctx.getInput().holdKey(o -> o.keyAttack);
+			for (int i = 0; i < 18; i++) {
+				n = frame(d, n, 1);
+				most = Math.max(most, count(Species.SONGBIRD));
+			}
+			c.ctx.getInput().releaseKey(o -> o.keyAttack);
+			for (int i = 0; i < 40; i++) {
+				n = frame(d, n, 1);
+				most = Math.max(most, count(Species.SONGBIRD));
+			}
+			ShowcaseCapture.log("chop attempt " + attempt + ": songbirds " + before + " -> " + most);
+			if (most - before >= 2) {
+				ShowcaseCapture.log("clip chop");
+				break;
+			}
+		}
+		c.ctx.runOnClient(mc -> NatureClient.ambientPaused = false);
 		camera(CameraType.FIRST_PERSON);
-		ShowcaseCapture.log("clip chop");
-		c.cmd("setblock " + (int) Math.floor(Tour.wx(-14)) + " " + (Tour.y0 + 2) + " " + (int) Math.floor(Tour.wz(8)) + " oak_log");
-		c.cmd("setblock " + (int) Math.floor(Tour.wx(-14)) + " " + (Tour.y0 + 3) + " " + (int) Math.floor(Tour.wz(8)) + " oak_log");
+		c.cmd("attribute @p minecraft:camera_distance base reset");
+		for (int k = 2; k <= 3; k++) {
+			c.cmd("setblock " + String.format(Locale.ROOT, log, Tour.y0 + k));
+		}
 	}
 
 	/** Ringing the bell by hand sends birds up out of the tree. */
@@ -456,41 +484,72 @@ final class Shots {
 		live("survival");
 		c.cmd("time set 3000");
 		c.cmd("item replace entity @a weapon.mainhand with minecraft:fishing_rod");
-		c.fov(60);
-		for (int attempt = 0; attempt < 4; attempt++) {
+		c.fov(50);
+		for (int attempt = 0; attempt < 14; attempt++) {
+			c.ctx.runOnClient(mc -> Critters.of(Species.HERON).forEach(Critter::remove));
 			eye(P(0, 1 + 1.62, 14), P(0, 1.2, 9));
 			c.ctx.waitTicks(20);
 			c.ctx.getInput().pressKey(o -> o.keyUse);
-			Path d = dir("fishing", 2);
-			int n = 0;
-			for (int i = 0; i < 120; i++) n = frame(d, n, 2);
 			int waited = 0;
-			while (count(Species.HERON) == 0 && waited < 300) {
-				c.ctx.waitTicks(10);
-				waited += 10;
+			// Wait for the one that comes to watch you fish; a wild heron passing by would keep it away.
+			boolean came = false;
+			int inWater = 0;
+			while (!came && waited < 700) {
+				c.ctx.waitTicks(5);
+				waited += 5;
+				inWater += c.ctx.computeOnClient(mc -> mc.player.fishing != null && mc.player.fishing.isInWater() ? 5 : 0);
+				came = c.ctx.computeOnClient(mc -> {
+					boolean any = false;
+					for (Critter h : Critters.of(Species.HERON)) {
+						if (h instanceof dev.nature.client.critter.Bird b && b.isWatching()) {
+							any = true;
+						} else {
+							h.remove();
+						}
+					}
+					return any;
+				});
 			}
-			if (count(Species.HERON) == 0) {
-				c.ctx.getInput().pressKey(o -> o.keyUse); // reel in, try again
-				c.ctx.waitTicks(40);
-				ShowcaseCapture.log("fishing: no heron on attempt " + attempt);
+			double[] shot = null;
+			if (came) {
+				c.ctx.waitTicks(130); // let it land and settle
+				// {eye x,y,z, look-at x,y,z, angle between heron and float, heron distance, watching}
+				shot = c.ctx.computeOnClient(mc -> {
+					var hook = mc.player.fishing;
+					if (hook == null || Critters.of(Species.HERON).isEmpty()) {
+						return null;
+					}
+					Critter h = Critters.of(Species.HERON).get(0);
+					double ex = mc.player.getX(), ez = mc.player.getZ();
+					double angle = Math.toDegrees(Math.abs(Math.atan2(h.x() - ex, h.z() - ez) - Math.atan2(hook.getX() - ex, hook.getZ() - ez)));
+					angle = Math.min(angle, 360 - angle);
+					double hd = Math.hypot(h.x() - ex, h.z() - ez), kd = Math.hypot(hook.getX() - ex, hook.getZ() - ez);
+					// look between the two of them, by direction, so both stay in frame
+					double dx = (h.x() - ex) / hd * 0.65 + (hook.getX() - ex) / kd * 0.35;
+					double dz = (h.z() - ez) / hd * 0.65 + (hook.getZ() - ez) / kd * 0.35;
+					double len = Math.hypot(dx, dz);
+					return new double[] {ex, mc.player.getEyeY(), ez, ex + dx / len * hd, h.y() + 0.5, ez + dz / len * hd,
+						angle, hd, h instanceof dev.nature.client.critter.Bird b && b.isWatching() && b.isSitting() ? 1 : 0};
+				});
+			}
+			ShowcaseCapture.log("fishing attempt " + attempt + (shot == null ? ": no heron in " + waited + " ticks, float in water for " + inWater : String.format(Locale.ROOT, ": heron %.0f deg from the float, %.1f away, waiting %b", shot[6], shot[7], shot[8] > 0)));
+			if (shot == null || shot[6] > 40 || shot[7] > 11 || shot[8] == 0) {
+				if (c.ctx.computeOnClient(mc -> mc.player.fishing != null)) {
+					c.ctx.getInput().pressKey(o -> o.keyUse);
+				}
+				c.ctx.waitTicks(30);
 				continue;
 			}
-			c.ctx.waitTicks(120); // let it land and settle
-			double[] hp = c.ctx.computeOnClient(mc -> {
-				Critter heron = Critters.of(Species.HERON).get(0);
-				var hook = mc.player.fishing;
-				return hook == null ? new double[] {heron.x(), heron.y(), heron.z()}
-					: new double[] {(heron.x() + hook.getX()) / 2, heron.y() + 0.6, (heron.z() + hook.getZ()) / 2};
-			});
-			double[] me = c.ctx.computeOnClient(mc -> new double[] {mc.player.getX(), mc.player.getEyeY(), mc.player.getZ()});
-			eye(me, hp);
-			c.ctx.waitTicks(5);
-			Path h = dir("heron_steal", 1);
-			int m = 0;
-			for (int i = 0; i < 25; i++) m = frame(h, m, 1);
-			c.ctx.getInput().pressKey(o -> o.keyUse);
-			for (int i = 0; i < 90; i++) m = frame(h, m, 1);
-			ShowcaseCapture.log("clip fishing + heron_steal on attempt " + attempt);
+			eye(new double[] {shot[0], shot[1], shot[2]}, new double[] {shot[3], shot[4], shot[5]});
+			// Big butterflies drifting right past the lens hid the heron last time.
+			c.ctx.runOnClient(mc -> Critters.of(Species.BUTTERFLY).forEach(Critter::remove));
+			c.ctx.waitTicks(10);
+			Path d = dir("fishing", 1);
+			int n = 0;
+			for (int i = 0; i < 35; i++) n = frame(d, n, 1);
+			c.ctx.getInput().pressKey(o -> o.keyUse); // reel in: it makes its move
+			for (int i = 0; i < 95; i++) n = frame(d, n, 1);
+			ShowcaseCapture.log("clip fishing");
 			return;
 		}
 	}
