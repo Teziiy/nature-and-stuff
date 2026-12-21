@@ -245,9 +245,20 @@ public final class Visitors {
 
 	// ------------------------------------------------------------------ fishing
 
+	private static final int FLOAT_GRACE = 40;
+	private static int dryTicks = FLOAT_GRACE;
+
 	private static void fishing(ClientLevel level, LocalPlayer p) {
 		FishingHook hook = p.fishing;
-		boolean inWater = hook != null && hook.isInWater();
+		// A float bobs right out of the water every few ticks, so it only counts as out after a good while dry.
+		if (hook == null) {
+			dryTicks = FLOAT_GRACE;
+		} else if (hook.isInWater()) {
+			dryTicks = 0;
+		} else if (dryTicks < FLOAT_GRACE) {
+			dryTicks++;
+		}
+		boolean inWater = dryTicks < FLOAT_GRACE;
 		if (hadHook && !inWater) {
 			// Reeled in: a waiting heron makes its move.
 			Bird heron = nearestBird(Species.HERON, p.getX(), p.getY(), p.getZ(), 24, Bird::isWatching);

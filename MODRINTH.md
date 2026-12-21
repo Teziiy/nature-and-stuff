@@ -138,7 +138,7 @@ Stand or sneak for a while and wildlife calms down and lets you get closer.</p>
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_feeding.webp?v=1" alt="A bird pecking at dropped bread" width="49%">
-<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_fishing.webp?v=1" alt="A heron flies in while fishing" width="49%">
+<img src="https://raw.githubusercontent.com/Teziiy/nature-and-stuff/main/branding/showcase/media/c_fishing.webp?v=2" alt="A heron flies in while fishing" width="49%">
 </p>
 
 <p align="center"><b>Light a campfire</b> at night and moths gather over it, with bats swooping after them.</p>
