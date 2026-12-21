@@ -1,4 +1,4 @@
-![Nature & Stuff](branding/banner.png)
+<p align="center"><img src="branding/showcase/media/logo.webp" alt="Nature & Stuff" width="100%"></p>
 
 <p align="center">
 <a href="https://modrinth.com/user/Teziiy"><img src="https://img.shields.io/badge/Modrinth-Teziiy-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white&labelColor=3a3a3a" alt="Modrinth Teziiy"></a>
@@ -9,7 +9,7 @@
 
 A client-side Fabric mod for Minecraft 26.4. Little wildlife lives all around you and reacts to what you do: butterflies scatter as you walk through a meadow, squirrels race up the tree you're chopping, ducklings paddle after their mother and fireflies blink over the grass at night.
 
-![A meadow full of butterflies](gallery/01_meadow.png)
+<p align="center"><img src="branding/showcase/media/c_meadow.webp" alt="Butterflies drifting over a flower meadow" width="100%"></p>
 
 - Dozens of kinds of critters: insects, birds, bats, small animals and fish, each in the right biome at the right time of day
 - They react to you: chopping, digging, farming, fishing, feeding, doors, bells, campfires, caves, or just standing still
@@ -18,7 +18,10 @@ A client-side Fabric mod for Minecraft 26.4. Little wildlife lives all around yo
 - Works with Sodium and Iris shader packs
 - Client-side and purely visual: it never changes your blocks, items or gameplay, and works on any server, including vanilla ones
 
-![Songbirds on a fence](gallery/02_songbirds.png)
+<p align="center">
+<img src="branding/showcase/media/c_chop.webp" alt="Birds burst out of a tree as it's chopped" width="49%">
+<img src="branding/showcase/media/c_fishing.webp" alt="A heron waits while you fish" width="49%">
+</p>
 
 ## Building
 

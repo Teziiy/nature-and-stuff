@@ -2,8 +2,9 @@
 import os, re, markdown
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 md = open(os.path.join(ROOT, "MODRINTH.md"), encoding="utf-8").read()
-# On CurseForge, leave out the Modrinth badge.
-md = re.sub(r'<a href="https://modrinth\.com[^\n]*\n', "", md)
+# The same page on both sites; here the shader credit links to its CurseForge page.
+md = md.replace("https://modrinth.com/shader/complementary-reimagined", "https://www.curseforge.com/minecraft/shaders/complementary-reimagined")
+assert "modrinth.com" not in md
 md += ("\n---\n\n*Made with AI assistance: the code, critter models and textures, icon and description were generated with Claude, "
        "an AI coding assistant. The ideas, design and in-game testing are by Teziiy. The mod doesn't use AI while it runs.*\n")
 html = markdown.markdown(md, extensions=["tables"])
